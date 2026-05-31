@@ -2,9 +2,9 @@
 {
     static class SceneNames
     {
-        public const string ItemSpawnPointTests = "ItemSpawnPointTests";
-        public const string ItemSpawnPoolTests = "ItemSpawnPoolTests";
-        public const string ItemSpawnPlayerRadiusTests = "ItemSpawnPlayerRadiusTests";
-        public const string FixedPedSpawnsTests = "FixedPedSpawnsTests";
+        public const string ItemSpawnPointTests = "Item Spawn Point Tests";
+        public const string ItemSpawnPoolTests = "Item Spawn Pool Tests";
+        public const string ItemSpawnPlayerRadiusTests = "Item Spawn Player Radius Tests";
+        public const string FixedPedSpawnsTests = "Fixed Ped Spawns Tests";
     }
 }
