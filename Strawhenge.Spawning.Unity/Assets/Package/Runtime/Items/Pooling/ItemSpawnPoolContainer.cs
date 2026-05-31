@@ -6,11 +6,11 @@ using System.Linq;
 
 namespace Strawhenge.Spawning.Unity.Items
 {
-    public class ItemSpawnPoolsContainer
+    public class ItemSpawnPoolContainer
     {
         readonly Dictionary<ItemSpawnScript, ItemSpawnPool> _poolsByPrefab = new();
 
-        public ItemSpawnPoolsContainer(IReadOnlyList<IItemSpawnQuantity> pool, ILogger logger)
+        public ItemSpawnPoolContainer(IReadOnlyList<IItemSpawnQuantity> pool, ILogger logger)
         {
             foreach (var itemQuantity in pool)
             {

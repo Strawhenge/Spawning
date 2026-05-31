@@ -9,16 +9,16 @@ namespace Strawhenge.Spawning.Unity.Items
         [SerializeField] ItemSpawnPoolScriptableObject _pool;
         [SerializeField] LoggerScript _logger;
 
-        ItemSpawnPoolsContainer _container;
+        ItemSpawnPoolContainer _container;
 
-        public ItemSpawnPoolsContainer Container => _container ??= Create();
+        public ItemSpawnPoolContainer Container => _container ??= Create();
 
         void Awake()
         {
             _container ??= Create();
         }
 
-        ItemSpawnPoolsContainer Create()
+        ItemSpawnPoolContainer Create()
         {
             var logger = _logger != null
                 ? _logger.Logger
@@ -27,10 +27,10 @@ namespace Strawhenge.Spawning.Unity.Items
             if (_pool == null)
             {
                 logger.LogError($"'{nameof(_pool)}' is not assigned.");
-                return new ItemSpawnPoolsContainer(Array.Empty<IItemSpawnQuantity>(), logger);
+                return new ItemSpawnPoolContainer(Array.Empty<IItemSpawnQuantity>(), logger);
             }
 
-            return new ItemSpawnPoolsContainer(_pool.GetPool(), logger);
+            return new ItemSpawnPoolContainer(_pool.GetPool(), logger);
         }
     }
 }

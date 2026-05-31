@@ -8,13 +8,13 @@ namespace Strawhenge.Spawning.Unity.Items
         readonly CycleList<ItemSpawnPool> _pools;
 
         public PooledItemSpawnSource(
-            ItemSpawnPoolsContainer itemSpawnPoolsContainer,
+            ItemSpawnPoolContainer itemSpawnPoolContainer,
             IItemSpawnCollection itemSpawnCollection)
         {
             _pools = new CycleList<ItemSpawnPool>(predicate: pool => pool.HasAvailableSpawn);
 
             _pools.Add(
-                itemSpawnPoolsContainer.GetPools(
+                itemSpawnPoolContainer.GetPools(
                     itemSpawnCollection.GetSpawnPrefabs()));
         }
 
