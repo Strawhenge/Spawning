@@ -31,13 +31,6 @@ namespace Strawhenge.Spawning.Unity.Tests.PlayModeTests.Items.ItemSpawnPointTest
             BlockedSpawnPoints = _blockedSpawnPoints.ExcludeNull().ToArray();
             UnblockedSpawnPoints = AllSpawnPoints.Where(x => !BlockedSpawnPoints.Contains(x)).ToArray();
             MultiItemSpawnPoints = _multiItemSpawnPoints.ExcludeNull().ToArray();
-
-            var spawnSourceFactory = new InstantiateItemSpawnSourceFactory();
-
-            foreach (var spawnPoint in AllSpawnPoints)
-            {
-                spawnPoint.SpawnSourceFactory = spawnSourceFactory;
-            }
         }
 
         public override bool IsInvalid()

@@ -11,7 +11,7 @@ namespace Strawhenge.Spawning.Unity.Items
     public class ItemSpawnPointScript : MonoBehaviour
     {
         [SerializeField] PlayerItemSpawnRadiusScript _player;
-        [SerializeField] ItemSpawnCollectionScriptableObject _spawnCollection;
+        [SerializeField] ItemSpawnSourceScript _source;
 
         [SerializeField, Tooltip(
              "Optional. Sets the position and orientation of the spawned items (otherwise uses 'this' transform).")]
@@ -27,10 +27,8 @@ namespace Strawhenge.Spawning.Unity.Items
         readonly List<Collider> _blockingColliders = new();
         Maybe<ItemSpawnScript> _currentSpawn = Maybe.None<ItemSpawnScript>();
         Transform _point;
-        IItemSpawnSource _spawnSource;
+        IItemSpawnSource _spawnSource = NullItemSpawnSource.Instance;
         LayerMask? _blockingLayer;
-
-        public IItemSpawnSourceFactory SpawnSourceFactory { private get; set; }
 
         public bool IsInPlayerRadius { get; private set; }
 
@@ -52,20 +50,21 @@ namespace Strawhenge.Spawning.Unity.Items
         {
             ComponentRefHelper.EnsureSceneComponent(ref _player, nameof(_player), this);
 
-            if (_spawnCollection == null)
-                Debug.LogError($"'{nameof(_spawnCollection)}' not set.", this);
-
             _point = _overridePoint != null
                 ? _overridePoint
                 : transform;
 
             if (_layers.TryGetValue(out var layers))
                 _blockingLayer = layers.BlockingLayerMask;
-        }
 
-        void Start()
-        {
-            _spawnSource = SpawnSourceFactory.Create(_spawnCollection, this);
+            if (_source == null)
+            {
+                Debug.LogWarning($"'{nameof(_source)}' is not set.", this);
+                return;
+            }
+
+            _spawnSource = _source.SpawnSource;
+            _source.AddSpawnPoint(this);
         }
 
         [ContextMenu(nameof(Spawn))]
