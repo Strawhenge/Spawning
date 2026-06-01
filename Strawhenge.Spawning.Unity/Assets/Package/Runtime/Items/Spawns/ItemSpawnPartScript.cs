@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Strawhenge.Spawning.Unity.Items
 {
-    public class ItemSpawnPartScript : MonoBehaviour
+    public sealed class ItemSpawnPartScript : MonoBehaviour
     {
         PlayerItemSpawnRadiusScript _playerItemSpawnRadius;
 
