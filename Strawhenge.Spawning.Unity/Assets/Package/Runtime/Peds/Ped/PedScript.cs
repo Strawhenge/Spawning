@@ -6,19 +6,31 @@ namespace Strawhenge.Spawning.Unity.Peds
 {
     public class PedScript : MonoBehaviour
     {
+        [SerializeField, Tooltip("Optional.")] BasePedPlacementScript _placement;
+        [SerializeField, Tooltip("Optional.")] BasePedResetterScript _resetter;
+
         Maybe<IObjectPool<PedScript>> _pool = Maybe.None<IObjectPool<PedScript>>();
+        IPedPlacement _pedPlacement;
+        Maybe<IPedResetter> _pedResetter;
 
-        public IPedResetter Resetter { private get; set; }
+        void Awake()
+        {
+            _pedPlacement = _placement != null
+                ? _placement.Placer
+                : new PedPlacement(transform.root.gameObject);
 
-        public IPedPlacement Placer { private get; set; }
+            _pedResetter = _resetter != null
+                ? Maybe.Some(_resetter.Resetter)
+                : Maybe.None<IPedResetter>();
+        }
 
         public void SetPool(IObjectPool<PedScript> pool) => _pool = Maybe.Some(pool);
 
-        public void ResetPed() => Resetter.Reset();
+        public void ResetPed() => _pedResetter.Do(resetter => resetter.Reset());
 
         public void PlaceAt(Vector3 position, Quaternion rotation)
         {
-            Placer.PlaceAt(position, rotation);
+            _pedPlacement.PlaceAt(position, rotation);
             gameObject.SetActive(true);
         }
 
