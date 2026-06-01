@@ -1,10 +1,10 @@
 ﻿using Strawhenge.Common;
 using Strawhenge.Common.Logging;
-using System;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Pooling
 {
     public class ItemSpawnPoolContainer
     {

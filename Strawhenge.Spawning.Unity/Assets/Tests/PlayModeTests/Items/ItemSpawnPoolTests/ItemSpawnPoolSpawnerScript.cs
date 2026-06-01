@@ -1,7 +1,8 @@
-﻿using Strawhenge.Spawning.Unity.Items;
+﻿using Strawhenge.Spawning.Unity.Items.Pooling;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Tests.Scripts
+namespace Strawhenge.Spawning.Unity.Tests.PlayModeTests.Items.ItemSpawnPoolTests
 {
     public class ItemSpawnPoolSpawnerScript : MonoBehaviour
     {

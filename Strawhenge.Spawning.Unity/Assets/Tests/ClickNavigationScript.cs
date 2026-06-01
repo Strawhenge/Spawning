@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-namespace Strawhenge.Spawning.Unity.Tests.Scripts
+namespace Strawhenge.Spawning.Unity.Tests
 {
     [RequireComponent(typeof(NavMeshAgent))]
     public class ClickNavigationScript : MonoBehaviour

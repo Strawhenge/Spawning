@@ -1,5 +1,6 @@
 ﻿using Strawhenge.Common;
 using Strawhenge.Common.Unity.Helpers;
+using Strawhenge.Spawning.Unity.Peds.Player;
 using UnityEngine;
 
 namespace Strawhenge.Spawning.Unity.Peds.FixedPedSpawns

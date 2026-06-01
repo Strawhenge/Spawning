@@ -1,4 +1,6 @@
-﻿namespace Strawhenge.Spawning.Unity.Items
+﻿using Strawhenge.Spawning.Unity.Items.Spawns;
+
+namespace Strawhenge.Spawning.Unity.Items.Pooling
 {
     public interface IItemSpawnQuantity
     {

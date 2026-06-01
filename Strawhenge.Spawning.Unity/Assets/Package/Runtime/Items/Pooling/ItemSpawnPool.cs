@@ -1,10 +1,11 @@
 ﻿using FunctionalUtilities;
 using Strawhenge.Common;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 using System;
 using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Pooling
 {
     public class ItemSpawnPool
     {

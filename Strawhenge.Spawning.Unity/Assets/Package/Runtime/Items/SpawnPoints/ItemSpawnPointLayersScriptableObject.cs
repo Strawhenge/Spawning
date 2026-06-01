@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity
+namespace Strawhenge.Spawning.Unity.Items.SpawnPoints
 {
     [CreateAssetMenu(menuName = "Strawhenge/Spawning/Item Spawn Point Layers")]
     public class ItemSpawnPointLayersScriptableObject : ScriptableObject, IItemSpawnPointLayers

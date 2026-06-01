@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Peds
+namespace Strawhenge.Spawning.Unity.Peds.Player
 {
     public abstract class BasePlayerPedSpawningScript : MonoBehaviour
     {

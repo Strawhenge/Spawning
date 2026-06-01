@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Spawns
 {
     public sealed class ItemSpawnPartScript : MonoBehaviour
     {

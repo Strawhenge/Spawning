@@ -1,6 +1,6 @@
 using NUnit.Framework;
 using Strawhenge.Common;
-using Strawhenge.Spawning.Unity.Items;
+using Strawhenge.Spawning.Unity.Items.SpawnPoints;
 using System.Linq;
 using UnityEngine;
 

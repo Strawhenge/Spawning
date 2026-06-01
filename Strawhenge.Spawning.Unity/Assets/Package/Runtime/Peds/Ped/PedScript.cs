@@ -2,7 +2,7 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace Strawhenge.Spawning.Unity.Peds
+namespace Strawhenge.Spawning.Unity.Peds.Ped
 {
     public class PedScript : MonoBehaviour
     {

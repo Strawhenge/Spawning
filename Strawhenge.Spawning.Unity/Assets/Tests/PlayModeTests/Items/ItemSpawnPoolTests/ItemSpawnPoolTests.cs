@@ -1,6 +1,7 @@
 ﻿using NUnit.Framework;
 using Strawhenge.Common;
-using Strawhenge.Spawning.Unity.Items;
+using Strawhenge.Spawning.Unity.Items.Pooling;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.TestTools;

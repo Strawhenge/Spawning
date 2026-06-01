@@ -1,7 +1,8 @@
-﻿using System;
+﻿using Strawhenge.Spawning.Unity.Items.Spawns;
+using System;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Pooling
 {
     [Serializable]
     class SerializedItemSpawnQuantity : IItemSpawnQuantity

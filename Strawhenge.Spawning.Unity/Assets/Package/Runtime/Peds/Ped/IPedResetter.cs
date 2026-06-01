@@ -1,4 +1,4 @@
-﻿namespace Strawhenge.Spawning.Unity.Peds
+﻿namespace Strawhenge.Spawning.Unity.Peds.Ped
 {
     public interface IPedResetter
     {

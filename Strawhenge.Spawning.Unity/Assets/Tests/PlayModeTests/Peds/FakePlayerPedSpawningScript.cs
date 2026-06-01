@@ -1,4 +1,4 @@
-﻿using Strawhenge.Spawning.Unity.Peds;
+﻿using Strawhenge.Spawning.Unity.Peds.Player;
 using UnityEngine;
 
 namespace Strawhenge.Spawning.Unity.Tests.PlayModeTests.Peds

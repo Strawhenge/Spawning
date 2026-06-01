@@ -2,11 +2,13 @@ using FunctionalUtilities;
 using Strawhenge.Common.Unity;
 using Strawhenge.Common.Unity.Helpers;
 using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Spawning.Unity.Items.Spawns;
+using Strawhenge.Spawning.Unity.Items.SpawnSources;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.SpawnPoints
 {
     public class ItemSpawnPointScript : MonoBehaviour
     {

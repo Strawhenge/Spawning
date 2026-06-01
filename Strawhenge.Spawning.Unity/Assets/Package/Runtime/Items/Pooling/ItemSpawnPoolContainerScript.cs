@@ -2,7 +2,7 @@ using Strawhenge.Common.Unity;
 using System;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Pooling
 {
     public sealed class ItemSpawnPoolContainerScript : MonoBehaviour
     {

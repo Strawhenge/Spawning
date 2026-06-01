@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Peds
+namespace Strawhenge.Spawning.Unity.Peds.Ped
 {
     public abstract class BasePedResetterScript : MonoBehaviour
     {

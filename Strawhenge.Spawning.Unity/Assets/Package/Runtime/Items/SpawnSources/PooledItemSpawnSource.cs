@@ -1,7 +1,9 @@
 ﻿using FunctionalUtilities;
 using Strawhenge.Common.Collections;
+using Strawhenge.Spawning.Unity.Items.Pooling;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.SpawnSources
 {
     class PooledItemSpawnSource : IItemSpawnSource
     {

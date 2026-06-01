@@ -1,7 +1,10 @@
 ﻿using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Spawning.Unity.Items.Pooling;
+using Strawhenge.Spawning.Unity.Items.SpawnPoints;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.SpawnSources
 {
     public sealed class ItemSpawnSourceScript : MonoBehaviour
     {

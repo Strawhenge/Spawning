@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Peds.Settings
+namespace Strawhenge.Spawning.Unity.Peds.Player.Settings
 {
     [CreateAssetMenu(menuName = "Strawhenge/Spawning/Ped Spawn Settings")]
     public class PedSpawnSettingsScriptableObject : ScriptableObject, IPedSpawnSettings

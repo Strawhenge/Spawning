@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Spawns
 {
     [CreateAssetMenu(menuName = "Strawhenge/Spawning/Item Spawn Collection")]
     public class ItemSpawnCollectionScriptableObject : ScriptableObject, IItemSpawnCollection
