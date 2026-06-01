@@ -1,9 +1,9 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Spawns
 {
-    public class ItemSpawnPartScript : MonoBehaviour
+    public sealed class ItemSpawnPartScript : MonoBehaviour
     {
         PlayerItemSpawnRadiusScript _playerItemSpawnRadius;
 

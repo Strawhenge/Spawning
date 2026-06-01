@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine.Pool;
 using Object = UnityEngine.Object;
 
-namespace Strawhenge.Spawning.Unity.Peds
+namespace Strawhenge.Spawning.Unity.Peds.Ped
 {
     class PedPool
     {

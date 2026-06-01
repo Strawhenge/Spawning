@@ -1,14 +1,15 @@
 ﻿using FunctionalUtilities;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.SpawnSources
 {
     public class InstantiateItemSpawnSource : IItemSpawnSource
     {
         readonly IReadOnlyList<ItemSpawnScript> _prefabs;
 
-        public InstantiateItemSpawnSource(ItemSpawnCollectionScriptableObject spawnCollection)
+        public InstantiateItemSpawnSource(IItemSpawnCollection spawnCollection)
         {
             _prefabs = spawnCollection.GetSpawnPrefabs();
         }

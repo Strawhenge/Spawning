@@ -4,9 +4,9 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.Spawns
 {
-    public class ItemSpawnScript : MonoBehaviour
+    public sealed class ItemSpawnScript : MonoBehaviour
     {
         internal static string PartsFieldName => nameof(_parts);
         

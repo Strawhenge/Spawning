@@ -1,7 +1,6 @@
-﻿using Strawhenge.Spawning.Unity;
-using UnityEngine;
+﻿using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Peds
+namespace Strawhenge.Spawning.Unity.Peds.Ped
 {
     public class PedPlacement : IPedPlacement
     {

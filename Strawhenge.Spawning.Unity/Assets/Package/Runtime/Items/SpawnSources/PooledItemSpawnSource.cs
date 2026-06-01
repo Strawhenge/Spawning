@@ -1,35 +1,23 @@
 ﻿using FunctionalUtilities;
 using Strawhenge.Common.Collections;
+using Strawhenge.Spawning.Unity.Items.Pooling;
+using Strawhenge.Spawning.Unity.Items.Spawns;
 
-namespace Strawhenge.Spawning.Unity.Items
+namespace Strawhenge.Spawning.Unity.Items.SpawnSources
 {
     class PooledItemSpawnSource : IItemSpawnSource
     {
         readonly CycleList<ItemSpawnPool> _pools;
 
         public PooledItemSpawnSource(
-            ItemSpawnPoolsContainer itemSpawnPoolsContainer,
-            ItemSpawnCollectionScriptableObject itemSpawnCollection)
+            ItemSpawnPoolContainer itemSpawnPoolContainer,
+            IItemSpawnCollection itemSpawnCollection)
         {
             _pools = new CycleList<ItemSpawnPool>(predicate: pool => pool.HasAvailableSpawn);
 
-            if (itemSpawnPoolsContainer.IsLoaded)
-                AddPools();
-            else
-                itemSpawnPoolsContainer.Loaded += OnPoolsLoaded;
-
-            void OnPoolsLoaded()
-            {
-                itemSpawnPoolsContainer.Loaded -= OnPoolsLoaded;
-                AddPools();
-            }
-
-            void AddPools()
-            {
-                _pools.Add(
-                    itemSpawnPoolsContainer.GetPools(
-                        itemSpawnCollection.GetSpawnPrefabs()));
-            }
+            _pools.Add(
+                itemSpawnPoolContainer.GetPools(
+                    itemSpawnCollection.GetSpawnPrefabs()));
         }
 
         public Maybe<ItemSpawnScript> TryGetSpawn()

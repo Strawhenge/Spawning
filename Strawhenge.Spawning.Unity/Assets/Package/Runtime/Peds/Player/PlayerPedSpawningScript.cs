@@ -1,10 +1,10 @@
 ﻿using Strawhenge.Common.Unity;
 using Strawhenge.Common.Unity.Helpers;
 using Strawhenge.Common.Unity.Serialization;
-using Strawhenge.Spawning.Unity.Peds.Settings;
+using Strawhenge.Spawning.Unity.Peds.Player.Settings;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Peds
+namespace Strawhenge.Spawning.Unity.Peds.Player
 {
     public class PlayerPedSpawningScript : BasePlayerPedSpawningScript
     {

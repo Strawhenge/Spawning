@@ -1,8 +1,8 @@
 ﻿using Strawhenge.Common.Unity;
-using Strawhenge.Spawning.Unity.Peds.Settings;
+using Strawhenge.Spawning.Unity.Peds.Player.Settings;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Peds
+namespace Strawhenge.Spawning.Unity.Peds.Player
 {
     class SpawnChecker
     {

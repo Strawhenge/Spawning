@@ -1,4 +1,4 @@
-﻿namespace Strawhenge.Spawning.Unity.Peds.Settings
+﻿namespace Strawhenge.Spawning.Unity.Peds.Player.Settings
 {
     public interface IPedSpawnSettings
     {

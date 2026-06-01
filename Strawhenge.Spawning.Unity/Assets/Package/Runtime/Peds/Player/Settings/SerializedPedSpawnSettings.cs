@@ -1,7 +1,7 @@
 ﻿using System;
 using UnityEngine;
 
-namespace Strawhenge.Spawning.Unity.Peds.Settings
+namespace Strawhenge.Spawning.Unity.Peds.Player.Settings
 {
     [Serializable]
     public class SerializedPedSpawnSettings : IPedSpawnSettings
