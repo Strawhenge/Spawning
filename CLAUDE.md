@@ -62,7 +62,7 @@ Both come from their repos' `release` branches, through `Packages/manifest.json`
   - Without one, it instantiates a random prefab each time (`InstantiateItemSpawnSource`).
 - **Pools:** `ItemSpawnPoolContainerScript` holds an `ItemSpawnPool` per prefab, from an `ItemSpawnPoolScriptableObject` (prefab + quantity). A pool never has more than its quantity. The container is built lazily, as sources ask for it in their own `Awake`.
 - **Prefilling:** the container script creates every item its pools can hold in `Start`, so nothing is instantiated during play. The items are put in the container's own scene (`Prefill(Scene)`): new objects go in the active scene, which may be a loading screen, and would be unloaded with it. Each is active for a moment as it's created, at its prefab's position, so `Awake` and `OnEnable` run then, but no physics step does. A pooled item that has been released stays parented to the point that last used it.
-- **Player radius lookup:** parts share one `PlayerItemSpawnRadiusScript` (a static field, checked with Unity's `== null`, so it's found again after a scene reload). Don't search the scene per part: items are created in bulk.
+- **Player radius:** the spawn point gives each item it spawns the `PlayerItemSpawnRadiusScript` it uses itself, for `IsInPlayerRadius()`, which is false for an item that hasn't been given one. Items and parts never search the scene for it: they're created in bulk.
 
 ### Peds
 

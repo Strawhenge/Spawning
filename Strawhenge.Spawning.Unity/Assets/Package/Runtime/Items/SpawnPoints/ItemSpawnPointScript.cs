@@ -80,6 +80,7 @@ namespace Strawhenge.Spawning.Unity.Items.SpawnPoints
                 .Do(spawn =>
                 {
                     SetSpawnPosition(spawn);
+                    spawn.PlayerItemSpawnRadius = _player;
                     spawn.Despawned += OnCurrentDespawned;
                 });
         }

@@ -27,6 +27,11 @@ namespace Strawhenge.Spawning.Unity.Items.Spawns
             set => _parts.ForEach(part => part.DespawnStrategy = value);
         }
 
+        public PlayerItemSpawnRadiusScript PlayerItemSpawnRadius
+        {
+            set => _parts.ForEach(part => part.PlayerItemSpawnRadius = value);
+        }
+
         [ContextMenu(nameof(ResetParts))]
         public void ResetParts()
         {
