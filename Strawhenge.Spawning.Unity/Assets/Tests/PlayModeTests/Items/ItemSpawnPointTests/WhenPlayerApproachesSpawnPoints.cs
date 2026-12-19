@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -21,6 +23,20 @@ namespace Strawhenge.Spawning.Unity.Tests.PlayModeTests.Items.ItemSpawnPointTest
                 expectedNumberOfSpawns++;
                 SpawnsHelper.VerifyNumberOfSpawns(expectedNumberOfSpawns);
             }
+        }
+
+        [UnityTest]
+        public IEnumerator SpawnShouldBeInPlayerRadius()
+        {
+            var spawnPoint = Context.UnblockedSpawnPoints.First();
+            Context.DisableSpawnPoints(except: spawnPoint);
+            yield return new WaitForEndOfFrame();
+
+            Context.MovePlayerTo(spawnPoint);
+            yield return new WaitForFixedUpdate();
+
+            SpawnsHelper.VerifyNumberOfSpawns(1);
+            Assert.IsTrue(SpawnsHelper.GetSpawns().Single().IsInPlayerRadius());
         }
     }
 }

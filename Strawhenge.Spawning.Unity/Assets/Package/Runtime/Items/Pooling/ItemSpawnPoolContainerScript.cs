@@ -18,6 +18,12 @@ namespace Strawhenge.Spawning.Unity.Items.Pooling
             _container ??= Create();
         }
 
+        // In Start, so everything in the scene is awake before the spawns are created.
+        void Start()
+        {
+            Container.Prefill(gameObject.scene);
+        }
+
         ItemSpawnPoolContainer Create()
         {
             var logger = _logger != null
