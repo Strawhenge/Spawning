@@ -2,7 +2,9 @@
 using Strawhenge.Common;
 using Strawhenge.Spawning.Unity.Items.Spawns;
 using System;
+using System.Collections.Generic;
 using UnityEngine.Pool;
+using UnityEngine.SceneManagement;
 using Object = UnityEngine.Object;
 
 namespace Strawhenge.Spawning.Unity.Items.Pooling
@@ -55,6 +57,29 @@ namespace Strawhenge.Spawning.Unity.Items.Pooling
                 return Maybe.None<ItemSpawnScript>();
 
             return _innerPool.Get();
+        }
+
+        /// <summary>
+        /// Creates every spawn the pool can hold that doesn't exist yet, inactive and ready to be used.
+        /// </summary>
+        /// <param name="scene">
+        /// The scene to put them in. New objects go in the active scene, which can be a loading screen that is
+        /// about to be unloaded.
+        /// </param>
+        public void Prefill(Scene scene)
+        {
+            var spawns = new List<ItemSpawnScript>();
+
+            while (_innerPool.CountAll < _quantity)
+            {
+                var spawn = _innerPool.Get();
+                spawns.Add(spawn);
+
+                if (spawn.transform.parent == null)
+                    SceneManager.MoveGameObjectToScene(spawn.gameObject, scene);
+            }
+
+            spawns.ForEach(_innerPool.Release);
         }
     }
 }

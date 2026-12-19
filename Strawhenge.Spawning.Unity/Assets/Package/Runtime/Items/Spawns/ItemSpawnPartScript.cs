@@ -5,11 +5,18 @@ namespace Strawhenge.Spawning.Unity.Items.Spawns
 {
     public sealed class ItemSpawnPartScript : MonoBehaviour
     {
+        // Shared, so the scene is only searched by the first part, rather than by every part created.
+        // Destroyed with its scene, after which the next part searches again.
+        static PlayerItemSpawnRadiusScript _sharedPlayerItemSpawnRadius;
+
         PlayerItemSpawnRadiusScript _playerItemSpawnRadius;
 
         void Awake()
         {
-            _playerItemSpawnRadius = FindObjectOfType<PlayerItemSpawnRadiusScript>();
+            if (_sharedPlayerItemSpawnRadius == null)
+                _sharedPlayerItemSpawnRadius = FindObjectOfType<PlayerItemSpawnRadiusScript>();
+
+            _playerItemSpawnRadius = _sharedPlayerItemSpawnRadius;
 
             if (_playerItemSpawnRadius == null)
                 Debug.LogWarning($"'{nameof(PlayerItemSpawnRadiusScript)}' not found in scene.", this);
