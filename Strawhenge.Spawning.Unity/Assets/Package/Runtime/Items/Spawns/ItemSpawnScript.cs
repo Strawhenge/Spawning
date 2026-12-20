@@ -27,7 +27,7 @@ namespace Strawhenge.Spawning.Unity.Items.Spawns
             set => _parts.ForEach(part => part.DespawnStrategy = value);
         }
 
-        public PlayerItemSpawnRadiusScript PlayerItemSpawnRadius
+        internal PlayerItemSpawnRadiusScript PlayerItemSpawnRadius
         {
             set => _parts.ForEach(part => part.PlayerItemSpawnRadius = value);
         }
@@ -46,7 +46,7 @@ namespace Strawhenge.Spawning.Unity.Items.Spawns
             }
         }
 
-        public bool IsInPlayerRadius() => Parts.Any(part => part.IsInPlayerRadius());
+        internal bool IsInPlayerRadius() => Parts.Any(part => part != null && part.IsInPlayerRadius());
 
         void Awake()
         {

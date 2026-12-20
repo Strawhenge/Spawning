@@ -32,11 +32,17 @@ namespace Strawhenge.Spawning.Unity.Items.SpawnPoints
         IItemSpawnSource _spawnSource = NullItemSpawnSource.Instance;
         LayerMask? _blockingLayer;
 
-        public bool IsInPlayerRadius { get; private set; }
+        internal bool IsInPlayerRadius { get; private set; }
 
-        public bool HasItem => _currentSpawn.HasSome();
+        internal bool HasItem => _currentSpawn.HasSome();
 
-        public Maybe<ItemSpawnScript> TakeItem()
+        // The item's parts can have been moved away from the spawn point, so both are checked.
+        internal bool CanTakeItem =>
+            !IsInPlayerRadius &&
+            _currentSpawn.HasSome(out var spawn) &&
+            !spawn.IsInPlayerRadius();
+
+        internal Maybe<ItemSpawnScript> TakeItem()
         {
             try
             {

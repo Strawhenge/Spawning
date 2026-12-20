@@ -8,7 +8,7 @@ namespace Strawhenge.Spawning.Unity.Items.SpawnSources
     class SpawnPointItemSpawnSource : IItemSpawnSource
     {
         readonly CycleList<ItemSpawnPointScript> _spawnPoints = new(
-            predicate: spawnPoint => spawnPoint.HasItem && !spawnPoint.IsInPlayerRadius);
+            predicate: spawnPoint => spawnPoint.CanTakeItem);
 
         public Maybe<ItemSpawnScript> TryGetSpawn()
         {
