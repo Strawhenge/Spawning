@@ -14,12 +14,12 @@ namespace Strawhenge.Spawning.Unity.Items.Spawns
             Despawned?.Invoke(this);
         }
 
-        public bool IsInPlayerRadius() =>
+        internal bool IsInPlayerRadius() =>
             gameObject.activeInHierarchy &&
             PlayerItemSpawnRadius != null &&
             PlayerItemSpawnRadius.IsInRadius(transform);
 
-        public PlayerItemSpawnRadiusScript PlayerItemSpawnRadius { private get; set; }
+        internal PlayerItemSpawnRadiusScript PlayerItemSpawnRadius { private get; set; }
 
         public Action<ItemSpawnPartScript> DespawnStrategy { private get; set; } =
             part => Debug.LogError($"{nameof(DespawnStrategy)} not set.", part);
