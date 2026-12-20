@@ -32,7 +32,7 @@ namespace Strawhenge.Spawning.Unity.Items.SpawnPoints
         IItemSpawnSource _spawnSource = NullItemSpawnSource.Instance;
         LayerMask? _blockingLayer;
 
-        public bool IsInPlayerRadius { get; private set; }
+        internal bool IsInPlayerRadius { get; private set; }
 
         public bool HasItem => _currentSpawn.HasSome();
 
