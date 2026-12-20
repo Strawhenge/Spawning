@@ -15,6 +15,7 @@ namespace Strawhenge.Spawning.Unity.Items.Spawns
         }
 
         public bool IsInPlayerRadius() =>
+            gameObject.activeInHierarchy &&
             PlayerItemSpawnRadius != null &&
             PlayerItemSpawnRadius.IsInRadius(transform);
 

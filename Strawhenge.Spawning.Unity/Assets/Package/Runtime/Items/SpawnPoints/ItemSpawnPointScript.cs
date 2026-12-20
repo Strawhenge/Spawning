@@ -36,6 +36,12 @@ namespace Strawhenge.Spawning.Unity.Items.SpawnPoints
 
         public bool HasItem => _currentSpawn.HasSome();
 
+        // The item's parts can have been moved away from the spawn point, so both are checked.
+        internal bool CanTakeItem =>
+            !IsInPlayerRadius &&
+            _currentSpawn.HasSome(out var spawn) &&
+            !spawn.IsInPlayerRadius();
+
         public Maybe<ItemSpawnScript> TakeItem()
         {
             try

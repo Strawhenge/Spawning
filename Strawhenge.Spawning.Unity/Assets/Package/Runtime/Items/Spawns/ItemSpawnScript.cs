@@ -46,7 +46,7 @@ namespace Strawhenge.Spawning.Unity.Items.Spawns
             }
         }
 
-        public bool IsInPlayerRadius() => Parts.Any(part => part.IsInPlayerRadius());
+        public bool IsInPlayerRadius() => Parts.Any(part => part != null && part.IsInPlayerRadius());
 
         void Awake()
         {

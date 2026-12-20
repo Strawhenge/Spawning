@@ -23,7 +23,7 @@ Spawning/                               <- git root
 └── Strawhenge.Spawning.Unity/          <- Unity project (2021.3.17f1)
     ├── Assets/Package/                 <- THE PACKAGE (what ships)
     │   ├── Runtime/                    <- asmdef: Strawhenge.Spawning.Unity (autoReferenced: false)
-    │   │   ├── Assembly.cs             <- InternalsVisibleTo the Editor assembly (not the tests)
+    │   │   ├── Assembly.cs             <- InternalsVisibleTo the Editor and test assemblies
     │   │   ├── Helpers/                <- CoroutineHelper
     │   │   ├── Items/                  <- PlayerItemSpawnRadiusScript
     │   │   │   ├── Pooling/            <- ItemSpawnPool, its container, container script and asset
@@ -58,11 +58,11 @@ Both come from their repos' `release` branches, through `Packages/manifest.json`
 - **`ResetParts()`** puts an item back as new: every part active, in its original place, with none counted as despawned. Any state added to an item or part that changes while it's in use must be reset there, as it's what both kinds of reuse go through (below).
 - **`ItemSpawnPointScript`** spawns when the `PlayerItemSpawnRadiusScript` (a kinematic trigger sphere on the player) enters its trigger, unless it still has an item or something on its blocking layers is inside it. The item is parented to the point.
 - **Sources:** each point has an `ItemSpawnSourceScript`, shared between points, which picks from a collection of prefabs.
-  - With a pool container, it takes the next item available from the collection's pools (`PooledItemSpawnSource`). When they're all in use, it takes one from another of its points that's out of the player's radius (`SpawnPointItemSpawnSource`, through `TakeItem()`), even if some of its parts are gone, and resets it.
+  - With a pool container, it takes the next item available from the collection's pools (`PooledItemSpawnSource`). When they're all in use, it takes one from another of its points (`SpawnPointItemSpawnSource`, through `TakeItem()`), even if some of its parts are gone, and resets it. Neither the point nor any part still in use may be in the player's radius (`CanTakeItem`), as parts can be moved away from their point and mustn't vanish near the player. If there's none to take, the point stays empty.
   - Without one, it instantiates a random prefab each time (`InstantiateItemSpawnSource`).
 - **Pools:** `ItemSpawnPoolContainerScript` holds an `ItemSpawnPool` per prefab, from an `ItemSpawnPoolScriptableObject` (prefab + quantity). A pool never has more than its quantity. The container is built lazily, as sources ask for it in their own `Awake`.
 - **Prefilling:** the container script creates every item its pools can hold in `Start`, so nothing is instantiated during play. The items are put in the container's own scene (`Prefill(Scene)`): new objects go in the active scene, which may be a loading screen, and would be unloaded with it. Each is active for a moment as it's created, at its prefab's position, so `Awake` and `OnEnable` run then, but no physics step does. A pooled item that has been released stays parented to the point that last used it.
-- **Player radius:** the spawn point gives each item it spawns the `PlayerItemSpawnRadiusScript` it uses itself, for `IsInPlayerRadius()`, which is false for an item that hasn't been given one. Items and parts never search the scene for it: they're created in bulk.
+- **Player radius:** the spawn point gives each item it spawns the `PlayerItemSpawnRadiusScript` it uses itself, for `IsInPlayerRadius()`, which is false for an item that hasn't been given one. Parts that are inactive (already taken) don't count. Items and parts never search the scene for it: they're created in bulk.
 
 ### Peds
 
@@ -101,7 +101,6 @@ PlayMode tests are in `Assets/Tests/PlayModeTests`. Run them from **Window → G
 - Each group has a scene, a `...ContextScript` deriving from `BaseTestContextScript` that holds the scene's references, and test classes deriving from `BaseTest<TContext>`, which loads the scene before every test and fails if the context isn't valid.
 - A new test scene needs a constant in `SceneNames` and an entry in Build Settings, or it won't load.
 - `SpawnsHelper` counts active and inactive items. Wait for `WaitForFixedUpdate` after moving the player, as spawning is driven by triggers.
-- The tests can't see the package's internals.
 - The spawn point test scene has no pool container, so its points instantiate. Pools are tested directly in `ItemSpawnPoolTests`; the manual scene, `Resources/Scenes/Item Spawn Points.unity`, uses a container.
 - For a bug fix, add a test that fails without it.
 
