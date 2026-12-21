@@ -70,7 +70,7 @@ Both come from their repos' `release` branches, through `Packages/manifest.json`
 - **`PedSpawnerScript`** keeps up to `_maxSpawns` ambient peds around the player. Three repeating timers update which spawn points are in range, spawn at a random one that's allowed, and despawn peds. `PedPool` has an `ObjectPool` per prefab and goes round them in turn. `_preloadEachPedCount` of each are created in `Start`.
 - **`PedSpawnPointScript`** has a cooldown, and can be an entrance (a doorway), where peds may appear in view. It invokes its `_onSpawnEvents` with the ped at the end of the frame.
 - **`BasePlayerPedSpawningScript`** answers where peds may spawn and despawn. `PlayerPedSpawningScript` does so from distance and whether the camera can see the position (`SpawnChecker`, `IPedSpawnSettings`). Tests use `FakePlayerPedSpawningScript`.
-- **Fixed peds:** `FixedSpawnsScript` is a trigger that spawns every `FixedSpawnPointScript` under it when the player enters, and despawns them when the player leaves. A ped that can't despawn yet is checked again every `_despawnCheckInterval`, until it can or the player comes back.
+- **Fixed peds:** each `FixedSpawnPointScript` creates its ped in `Start`, inactive, in its own scene, and reuses it: no peds are created during play. `FixedSpawnsScript` is a trigger that spawns its points one per frame when the player enters (`Spawn()` returns whether it placed a ped), and despawns them when the player leaves. Despawning deactivates the ped; spawning it again resets it (`PedScript.ResetPed`) before placing it, so a consumer's resetter must put back everything that changes during play. A ped that can't despawn yet is checked again every `_despawnCheckInterval`, until it can or the player comes back. If something destroys the ped, the point creates a new one when it next spawns.
 
 ## Code conventions
 
@@ -108,7 +108,3 @@ PlayMode tests are in `Assets/Tests/PlayModeTests`. Run them from **Window → G
 
 - `master` is the main branch. Work on a branch and open a pull request for the user to review; don't merge it yourself. When work is split into branches, each gets its own pull request.
 - **Releasing:** the user runs the **Release** workflow by hand (GitHub → Actions → Release). It stamps `package.json` with version `2.0.<run number>` and recreates the `release` branch. It doesn't build or run the tests, so run them in Unity first. Never start a release, commit to `release`, or change the version in `package.json` unless asked.
-
-## Known gaps
-
-- Fixed peds aren't pooled: they're instantiated all in one frame when the player enters the trigger, and destroyed when they despawn.

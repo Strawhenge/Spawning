@@ -1,6 +1,7 @@
 ﻿using Strawhenge.Common;
 using Strawhenge.Common.Unity.Helpers;
 using Strawhenge.Spawning.Unity.Peds.Player;
+using System.Collections;
 using UnityEngine;
 
 namespace Strawhenge.Spawning.Unity.Peds.FixedPedSpawns
@@ -10,6 +11,7 @@ namespace Strawhenge.Spawning.Unity.Peds.FixedPedSpawns
         [SerializeField] BasePlayerPedSpawningScript _player;
 
         FixedSpawnPointScript[] _fixedSpawnPoints;
+        Coroutine _spawning;
 
         void Awake()
         {
@@ -22,15 +24,38 @@ namespace Strawhenge.Spawning.Unity.Peds.FixedPedSpawns
         [ContextMenu(nameof(Spawn))]
         void Spawn()
         {
-            _fixedSpawnPoints
-                .ForEach(x => x.Spawn());
+            StopSpawning();
+            _spawning = StartCoroutine(SpawnOnePerFrame());
         }
 
         [ContextMenu(nameof(Despawn))]
         void Despawn()
         {
+            StopSpawning();
+
             _fixedSpawnPoints
                 .ForEach(x => x.Despawn());
+        }
+
+        // One ped per frame, so activating several characters at once doesn't cause a hitch.
+        IEnumerator SpawnOnePerFrame()
+        {
+            foreach (var spawnPoint in _fixedSpawnPoints)
+            {
+                if (spawnPoint.Spawn())
+                    yield return null;
+            }
+
+            _spawning = null;
+        }
+
+        void StopSpawning()
+        {
+            if (_spawning == null)
+                return;
+
+            StopCoroutine(_spawning);
+            _spawning = null;
         }
 
         void OnTriggerEnter(Collider other)
