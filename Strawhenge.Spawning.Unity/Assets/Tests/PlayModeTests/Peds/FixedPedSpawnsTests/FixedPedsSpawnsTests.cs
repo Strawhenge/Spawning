@@ -78,6 +78,9 @@ namespace Strawhenge.Spawning.Unity.Tests.PlayModeTests.Peds.FixedPedSpawnsTests
 
         IEnumerator WaitUntilAllSpawned()
         {
+            // The trigger fires in the physics step. A frame doesn't always have one, so frames alone aren't enough.
+            yield return new WaitForFixedUpdate();
+
             for (var frame = 0; frame <= Context.SpawnPoints.Length; frame++)
             {
                 if (Context.SpawnPoints.All(x => x.HasSpawned))
