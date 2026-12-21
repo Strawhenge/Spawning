@@ -81,7 +81,12 @@ namespace Strawhenge.Spawning.Unity.Tests.PlayModeTests.Peds.FixedPedSpawnsTests
             // The trigger fires in the physics step. A frame doesn't always have one, so frames alone aren't enough.
             yield return new WaitForFixedUpdate();
 
-            for (var frame = 0; frame <= Context.SpawnPoints.Length; frame++)
+            // Generous, as the test and the spawning run in different phases of a frame. That they spawn one per frame
+            // is checked separately.
+            const float timeout = 1;
+            var endTime = Time.time + timeout;
+
+            while (Time.time < endTime)
             {
                 if (Context.SpawnPoints.All(x => x.HasSpawned))
                     yield break;
