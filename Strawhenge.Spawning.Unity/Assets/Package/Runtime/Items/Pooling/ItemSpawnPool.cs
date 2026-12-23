@@ -1,5 +1,5 @@
 ﻿using FunctionalUtilities;
-using Strawhenge.Common;
+using Strawhenge.Common.Extensions;
 using Strawhenge.Spawning.Unity.Items.Spawns;
 using System;
 using System.Collections.Generic;

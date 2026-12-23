@@ -1,5 +1,5 @@
 ﻿using NUnit.Framework;
-using Strawhenge.Common;
+using Strawhenge.Common.Extensions;
 using Strawhenge.Spawning.Unity.Items.Spawns;
 using System.Linq;
 using Object = UnityEngine.Object;

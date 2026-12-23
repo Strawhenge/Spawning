@@ -1,5 +1,5 @@
-﻿using Strawhenge.Common;
-using Strawhenge.Common.Unity;
+﻿using Strawhenge.Common.Extensions;
+using Strawhenge.Common.Unity.Events;
 using Strawhenge.Spawning.Unity.Helpers;
 using Strawhenge.Spawning.Unity.Peds.Ped;
 using Strawhenge.Spawning.Unity.Peds.Player;

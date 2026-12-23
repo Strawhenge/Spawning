@@ -1,4 +1,4 @@
-﻿using Strawhenge.Common.Unity;
+﻿using Strawhenge.Common.Unity.Extensions;
 using Strawhenge.Spawning.Unity.Peds.Player.Settings;
 using UnityEngine;
 

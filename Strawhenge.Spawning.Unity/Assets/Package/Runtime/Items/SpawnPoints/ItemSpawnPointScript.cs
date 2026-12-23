@@ -1,7 +1,7 @@
 using FunctionalUtilities;
-using Strawhenge.Common.Unity;
+using Strawhenge.Common.Unity.Extensions;
 using Strawhenge.Common.Unity.Helpers;
-using Strawhenge.Common.Unity.Serialization;
+using Strawhenge.Common.Unity.Serialization.SerializedSource;
 using Strawhenge.Spawning.Unity.Items.Spawns;
 using Strawhenge.Spawning.Unity.Items.SpawnSources;
 using System.Collections.Generic;

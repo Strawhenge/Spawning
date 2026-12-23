@@ -1,4 +1,4 @@
-using Strawhenge.Common.Unity;
+using Strawhenge.Common.Unity.Extensions;
 using UnityEngine;
 
 namespace Strawhenge.Spawning.Unity.Items

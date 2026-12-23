@@ -1,4 +1,4 @@
-﻿using Strawhenge.Common;
+﻿using Strawhenge.Common.Extensions;
 using Strawhenge.Common.Logging;
 using Strawhenge.Spawning.Unity.Items.Spawns;
 using System.Collections.Generic;

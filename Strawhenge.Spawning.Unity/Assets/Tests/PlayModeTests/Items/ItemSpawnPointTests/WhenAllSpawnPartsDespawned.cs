@@ -1,4 +1,4 @@
-﻿using Strawhenge.Common;
+﻿using Strawhenge.Common.Extensions;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.TestTools;
